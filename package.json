@@ -1,0 +1,37 @@
+{
+  "name": "aura",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AURA — Autonomous Understanding & Research Assistant. Don't just believe a claim. Investigate the evidence.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "tsx --test src/domain/*.test.ts src/providers/*.test.ts",
+    "probe": "node --env-file=.env.local proof/probe.mjs",
+    "probe:selftest": "node proof/probe.mjs --selftest",
+    "build:checked": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.8.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite": "^7.0.0"
+  }
+}

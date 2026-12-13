@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/*
+  AURA design tokens.
+  Ink = navy surfaces. Fog = text. Signal = the single electric-blue accent (links, focus, primary action).
+  The four v-* colours are reserved for verdicts and are never used decoratively; every verdict
+  also has its own icon shape and word, so colour is never the only carrier of meaning.
+*/
+@theme {
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-ink-950: #0a0f1d;
+  --color-ink-900: #0e1424;
+  --color-ink-850: #121a2e;
+  --color-ink-800: #172038;
+  --color-ink-700: #222d4b;
+  --color-ink-600: #32406a;
+
+  --color-fog-50: #f3f5fb;
+  --color-fog-100: #e6eaf4;
+  --color-fog-300: #b4bfd9;
+  --color-fog-500: #8591b0;
+
+  --color-signal-400: #6b9bff;
+  --color-signal-500: #4d84ff;
+  --color-signal-600: #3a6de6;
+
+  --color-v-supported: #46c8a0;
+  --color-v-contradicted: #f5776a;
+  --color-v-mixed: #e8b64d;
+  --color-v-insufficient: #98a4c4;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-900);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--color-ink-900);
+    color: var(--color-fog-100);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-signal-500) 45%, transparent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  textarea,
+  input,
+  button {
+    font: inherit;
+  }
+  a {
+    color: inherit;
+  }
+  /* Anchor targets clear the sticky header */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+@layer components {
+  /* One reading column for long text: serif, generous leading, under 70 characters per line. */
+  .prose-aura {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-fog-100);
+    max-width: 62ch;
+  }
+
+  /* The verdict stamp: label in the serif at display size. */
+  .stamp {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+
+  /* Marks a part of the sample claim. The underline is drawn by .draw-in, in the verdict colour. */
+  .mark {
+    transition: background-color 160ms ease;
+    border-radius: 2px;
+    cursor: default;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* Stage spinner (loading) */
+  .spinner {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 9999px;
+    border: 2px solid color-mix(in oklab, var(--color-signal-500) 28%, transparent);
+    border-top-color: var(--color-signal-400);
+    animation: spin 0.9s linear infinite;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-signal-500);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-signal-600);
+  }
+  .btn-quiet {
+    background: transparent;
+    border-color: var(--color-ink-600);
+    color: var(--color-fog-100);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: var(--color-ink-800);
+    border-color: var(--color-fog-500);
+  }
+  .btn-danger {
+    background: transparent;
+    border-color: color-mix(in oklab, var(--color-v-contradicted) 50%, transparent);
+    color: var(--color-v-contradicted);
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-v-contradicted) 12%, transparent);
+  }
+}
+
+/* The single orchestrated moment: the marked-up claim on the landing page draws its underlines once. */
+@keyframes draw {
+  from {
+    background-size: 0% 3px;
+  }
+  to {
+    background-size: 100% 3px;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.draw-in {
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 3px;
+  background-image: linear-gradient(var(--u, currentColor), var(--u, currentColor));
+  animation: draw 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+  padding-bottom: 4px;
+}
+.rise {
+  animation: rise 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .spinner {
+    animation: none;
+    border-top-color: var(--color-signal-400);
+  }
+}
+
+/* React Flow, dark and quiet */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-label-background-color: var(--color-ink-900);
+  --xy-controls-button-background-color: var(--color-ink-800);
+  --xy-controls-button-background-color-hover: var(--color-ink-700);
+  --xy-controls-button-color: var(--color-fog-100);
+  --xy-controls-button-border-color: var(--color-ink-600);
+  --xy-attribution-background-color: color-mix(in oklab, var(--color-ink-900) 80%, transparent);
+  font-family: var(--font-sans);
+}
+.react-flow__controls {
+  box-shadow: none;
+  border: 1px solid var(--color-ink-600);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.react-flow__attribution a {
+  color: var(--color-fog-500);
+}
+.react-flow__node {
+  cursor: pointer;
+}
